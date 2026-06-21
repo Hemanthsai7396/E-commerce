@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="View product details, choose your variant, and add to cart on LUXE." />
+  <title>Product — LUXE</title>
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages/product.css" />
+</head>
+<body>
+
+  <!-- ─── HEADER ─────────────────────────────────────── -->
+  <header class="header" role="banner">
+    <nav class="header__nav container" aria-label="Main navigation">
+      <a href="/index.html" class="logo" aria-label="LUXE Home">
+        LUXE<span class="logo__dot">.</span>
+      </a>
+      <ul class="nav__links" role="list">
+        <li><a href="/index.html" class="nav__link">Shop</a></li>
+        <li><a href="/orders.html" id="nav-orders-link" class="nav__link" style="display:none">My Orders</a></li>
+        <li><a href="/login.html" id="nav-login-link" class="nav__link">Login</a></li>
+        <li><span id="nav-user-greeting" style="display:none; font-size:var(--text-sm); font-weight:600; color:var(--color-primary);"></span></li>
+        <li><button id="nav-logout-btn" class="btn btn--outline btn--sm" style="display:none" aria-label="Logout">Logout</button></li>
+      </ul>
+      <div class="nav__actions">
+        <a href="/cart.html" class="cart-icon-wrapper" aria-label="Shopping cart">
+          🛒
+          <span class="cart-badge" aria-label="Cart item count" hidden>0</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ─── MAIN ───────────────────────────────────────── -->
+  <main class="main" id="main-content">
+    <div class="container">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/index.html">Shop</a>
+        <span aria-hidden="true">/</span>
+        <span id="breadcrumb-name" aria-current="page">Product</span>
+      </nav>
+
+      <!-- Error Banner -->
+      <div id="error-banner" class="alert-banner" role="alert" hidden></div>
+
+      <!-- Loading state -->
+      <div id="product-loading" class="product-loading" aria-live="polite">
+        <div class="spinner" aria-label="Loading product"></div>
+        <p>Loading product…</p>
+      </div>
+
+      <!-- Product Content -->
+      <div id="product-content" style="display:none;">
+
+        <div class="product-detail">
+          <!-- Gallery -->
+          <section class="product-gallery" aria-label="Product images">
+            <div class="product-gallery__main">
+              <img id="main-product-image" src="" alt="" />
+            </div>
+            <div id="thumbnail-container" class="product-gallery__thumbnails"></div>
+          </section>
+
+          <!-- Info -->
+          <section class="product-info" aria-label="Product information">
+            <span id="product-category" class="product-info__category"></span>
+            <h1 id="product-title" class="product-info__title"></h1>
+
+            <div class="product-info__rating" aria-label="Product rating">
+              <span id="product-stars" class="rating-star"></span>
+              <strong id="product-rating-value"></strong>
+              <span id="product-review-count" class="text-muted"></span>
+            </div>
+
+            <p id="product-price" class="product-info__price"></p>
+            <span id="product-stock" class="stock-status"></span>
+
+            <p id="product-description" class="product-info__description"></p>
+
+            <!-- Color variants -->
+            <div class="variants-section" id="color-section">
+              <span class="variants-label">Color</span>
+              <div id="colors-container" class="variants-group"></div>
+            </div>
+
+            <!-- Size variants -->
+            <div class="variants-section" id="size-section">
+              <span class="variants-label">Size</span>
+              <div id="sizes-container" class="variants-group"></div>
+            </div>
+
+            <!-- Actions -->
+            <div class="product-actions">
+              <button id="add-to-cart-btn" class="btn btn--accent btn--lg">
+                🛒 Add to Cart
+              </button>
+              <a href="/cart.html" class="btn btn--outline btn--lg" aria-label="View cart">🛍️</a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Reviews -->
+        <section id="reviews-section" class="reviews-section" aria-labelledby="reviews-title">
+          <h2 id="reviews-title" class="reviews-section__title">Customer Reviews</h2>
+          <div id="reviews-list" class="reviews-list"></div>
+        </section>
+
+        <!-- Related Products -->
+        <section id="related-section" class="related-section" aria-labelledby="related-title" style="display:none">
+          <h2 id="related-title" class="related-section__title">You May Also Like</h2>
+          <div id="related-grid" class="related-grid"></div>
+        </section>
+
+      </div><!-- /product-content -->
+    </div>
+  </main>
+
+  <!-- ─── FOOTER ─────────────────────────────────────── -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <h3>LUXE<span style="color:var(--color-accent)">.</span></h3>
+          <p>Curating the finest fashion and accessories for those who appreciate exceptional quality.</p>
+        </div>
+        <div class="footer__links">
+          <h3>Shop</h3>
+          <ul class="footer__menu" role="list">
+            <li class="footer__item"><a href="/index.html" class="footer__link">All Products</a></li>
+            <li class="footer__item"><a href="/cart.html" class="footer__link">Cart</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 LUXE. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module">
+    import { clearAuth } from '/js/auth.js';
+    const logoutBtn = document.getElementById('nav-logout-btn');
+    if (logoutBtn) logoutBtn.addEventListener('click', () => { clearAuth(); window.location.href = '/index.html'; });
+  </script>
+  <script type="module" src="/js/product-detail.js"></script>
+</body>
+</html>

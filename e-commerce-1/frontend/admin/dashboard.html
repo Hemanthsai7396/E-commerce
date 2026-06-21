@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Admin Dashboard — LUXE</title>
+  <link rel="stylesheet" href="/admin/css/admin.css" />
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- ─── SIDEBAR ──────────────────────────────────────── -->
+  <aside id="sidebar" class="sidebar" role="complementary" aria-label="Admin navigation">
+
+    <!-- Brand -->
+    <div class="sidebar__brand">
+      <div class="sidebar__logo">
+        LUXE<span class="sidebar__logo-dot">.</span>
+        <span class="sidebar__badge">Admin</span>
+      </div>
+    </div>
+
+    <!-- Admin Info -->
+    <div class="sidebar__admin-info">
+      <div class="admin-avatar">A</div>
+      <div>
+        <div class="admin-info__name" id="admin-name">Admin</div>
+        <div class="admin-info__email" id="admin-email">admin@gmail.com</div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar__nav" aria-label="Dashboard sections">
+      <div class="sidebar__section-label">Main</div>
+
+      <button class="sidebar__nav-item" data-panel="dashboard" aria-label="Overview">
+        <span class="nav-icon">📊</span>
+        Overview
+      </button>
+
+      <button class="sidebar__nav-item" data-panel="products" aria-label="Products">
+        <span class="nav-icon">📦</span>
+        Products
+      </button>
+
+      <button class="sidebar__nav-item" data-panel="orders" aria-label="Orders">
+        <span class="nav-icon">🛒</span>
+        Orders
+      </button>
+
+      <button class="sidebar__nav-item" data-panel="customers" aria-label="Customers">
+        <span class="nav-icon">👥</span>
+        Customers
+      </button>
+
+      <div class="sidebar__section-label" style="margin-top:12px">Quick Links</div>
+
+      <a href="/index.html" class="sidebar__nav-item" target="_blank" rel="noopener">
+        <span class="nav-icon">🛍️</span>
+        View Storefront
+      </a>
+    </nav>
+
+    <!-- Footer / Logout -->
+    <div class="sidebar__footer">
+      <button id="logout-btn" class="admin-btn admin-btn--ghost" style="width:100%;justify-content:center">
+        🚪 Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <!-- ─── MAIN CONTENT ──────────────────────────────────── -->
+  <div class="main-content">
+
+    <!-- Top Bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar__left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+        <span class="topbar__title">LUXE Admin</span>
+      </div>
+      <div class="topbar__right">
+        <a href="/index.html" class="store-link" target="_blank" rel="noopener" aria-label="Open storefront">
+          🛍️ View Store
+        </a>
+      </div>
+    </header>
+
+    <!-- Content Area (panels swapped here) -->
+    <main class="content-area" id="main-content" role="main">
+
+      <!-- Overview / Analytics Panel -->
+      <div id="panel-dashboard" class="content-panel">
+        <!-- Loaded dynamically by dashboard.js -->
+      </div>
+
+      <!-- Products Panel -->
+      <div id="panel-products" class="content-panel">
+        <!-- Loaded dynamically by products-admin.js -->
+      </div>
+
+      <!-- Orders Panel -->
+      <div id="panel-orders" class="content-panel">
+        <!-- Loaded dynamically by orders-admin.js -->
+      </div>
+
+      <!-- Customers Panel -->
+      <div id="panel-customers" class="content-panel">
+        <!-- Loaded dynamically by customers-admin.js -->
+      </div>
+
+    </main>
+  </div><!-- /main-content -->
+
+</div><!-- /admin-layout -->
+
+<script type="module" src="/admin/js/admin-main.js"></script>
+</body>
+</html>

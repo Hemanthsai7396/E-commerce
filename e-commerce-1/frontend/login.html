@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Login or register to your LUXE account to access order history and exclusive features." />
+  <title>Login — LUXE</title>
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages/auth.css" />
+</head>
+<body>
+
+  <!-- ─── HEADER ─────────────────────────────────────── -->
+  <header class="header" role="banner">
+    <nav class="header__nav container" aria-label="Main navigation">
+      <a href="/index.html" class="logo" aria-label="LUXE Home">
+        LUXE<span class="logo__dot">.</span>
+      </a>
+      <ul class="nav__links" role="list">
+        <li><a href="/index.html" class="nav__link">Shop</a></li>
+      </ul>
+      <div class="nav__actions">
+        <a href="/cart.html" class="cart-icon-wrapper" aria-label="Shopping cart">
+          🛒
+          <span class="cart-badge" aria-label="Cart item count" hidden>0</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ─── MAIN ───────────────────────────────────────── -->
+  <main class="main auth-page" id="main-content">
+
+    <div class="auth-card" role="region" aria-label="Authentication">
+      <!-- Card header -->
+      <div class="auth-card__header">
+        <div class="auth-card__logo">LUXE<span class="auth-card__logo-dot">.</span></div>
+        <p class="auth-card__tagline">Your wardrobe. Elevated.</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs" role="tablist" aria-label="Login or Register">
+        <button
+          id="tab-login"
+          class="auth-tab auth-tab--active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-login"
+        >Login</button>
+        <button
+          id="tab-register"
+          class="auth-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-register"
+        >Register</button>
+      </div>
+
+      <!-- LOGIN Panel -->
+      <div id="panel-login" class="auth-panel auth-panel--active" role="tabpanel" aria-labelledby="tab-login">
+        <h1 class="auth-panel__title">Welcome back</h1>
+        <p class="auth-panel__subtitle">Sign in to access your account and orders.</p>
+
+        <div id="login-error" class="alert-banner" role="alert" hidden></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email address</label>
+            <input
+              id="login-email"
+              type="email"
+              class="form-input"
+              placeholder="you@example.com"
+              required
+              autocomplete="email"
+              aria-required="true"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <div class="form-input-wrapper">
+              <input
+                id="login-password"
+                type="password"
+                class="form-input"
+                placeholder="••••••••"
+                required
+                autocomplete="current-password"
+                aria-required="true"
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="login-password"
+                aria-label="Toggle password visibility"
+              >👁</button>
+            </div>
+          </div>
+          <button id="login-submit-btn" type="submit" class="btn btn--accent auth-submit-btn">
+            Sign In →
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Don't have an account?
+          <button id="switch-to-register" aria-label="Switch to registration form">Register here</button>
+        </p>
+      </div>
+
+      <!-- REGISTER Panel -->
+      <div id="panel-register" class="auth-panel" role="tabpanel" aria-labelledby="tab-register">
+        <h2 class="auth-panel__title">Create account</h2>
+        <p class="auth-panel__subtitle">Join LUXE and start shopping today.</p>
+
+        <div id="register-error" class="alert-banner" role="alert" hidden></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="register-name">Full Name</label>
+            <input
+              id="register-name"
+              type="text"
+              class="form-input"
+              placeholder="Aarav Mehta"
+              required
+              autocomplete="name"
+              aria-required="true"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="register-email">Email address</label>
+            <input
+              id="register-email"
+              type="email"
+              class="form-input"
+              placeholder="you@example.com"
+              required
+              autocomplete="email"
+              aria-required="true"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="register-password">Password</label>
+            <div class="form-input-wrapper">
+              <input
+                id="register-password"
+                type="password"
+                class="form-input"
+                placeholder="At least 8 characters"
+                required
+                minlength="8"
+                autocomplete="new-password"
+                aria-required="true"
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="register-password"
+                aria-label="Toggle password visibility"
+              >👁</button>
+            </div>
+          </div>
+          <button id="register-submit-btn" type="submit" class="btn btn--accent auth-submit-btn">
+            Create Account →
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Already have an account?
+          <button id="switch-to-login" aria-label="Switch to login form">Sign in</button>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

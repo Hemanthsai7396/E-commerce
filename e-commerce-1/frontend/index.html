@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="LUXE — Discover premium fashion, footwear and accessories. Shop our curated collection of top-quality products." />
+  <title>LUXE — Premium Fashion & Accessories</title>
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages/home.css" />
+</head>
+<body>
+
+  <!-- ─── HEADER ─────────────────────────────────────── -->
+  <header class="header" role="banner">
+    <nav class="header__nav container" aria-label="Main navigation">
+      <a href="/index.html" class="logo" aria-label="LUXE Home">
+        LUXE<span class="logo__dot">.</span>
+      </a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="/index.html" class="nav__link nav__link--active">Shop</a></li>
+        <li>
+          <a href="/orders.html" id="nav-orders-link" class="nav__link" style="display:none">My Orders</a>
+        </li>
+        <li>
+          <a href="/login.html" id="nav-login-link" class="nav__link">Login</a>
+        </li>
+        <li>
+          <span id="nav-user-greeting" style="display:none; font-size:var(--text-sm); font-weight:600; color:var(--color-primary);"></span>
+        </li>
+        <li>
+          <button id="nav-logout-btn" class="btn btn--outline btn--sm" style="display:none" aria-label="Logout">
+            Logout
+          </button>
+        </li>
+      </ul>
+
+      <div class="nav__actions">
+        <a href="/cart.html" class="cart-icon-wrapper" aria-label="Shopping cart">
+          🛒
+          <span class="cart-badge" aria-label="Cart item count" hidden>0</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ─── MAIN ───────────────────────────────────────── -->
+  <main class="main" id="main-content">
+    <div class="container">
+
+      <!-- Error Banner -->
+      <div id="error-banner" class="alert-banner" role="alert" hidden></div>
+
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__content">
+          <h1 class="hero__title" id="hero-title">Curated for the Bold.</h1>
+          <p class="hero__subtitle">Premium footwear, apparel & accessories — crafted to elevate your everyday.</p>
+          <a href="#product-catalog" class="btn btn--accent btn--lg">Explore Collection ↓</a>
+        </div>
+      </section>
+
+      <!-- Filter Bar -->
+      <section id="product-catalog" class="filters-bar" aria-label="Product filters">
+        <div class="filters-bar__search-wrapper">
+          <span class="filters-bar__search-icon" aria-hidden="true">🔍</span>
+          <input
+            id="search-input"
+            type="search"
+            class="form-input filters-bar__search-input"
+            placeholder="Search products…"
+            aria-label="Search products"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="filters-bar__categories" role="group" aria-label="Category filters">
+          <button class="filter-tag filter-tag--active" data-category="All" aria-pressed="true">All</button>
+          <button class="filter-tag" data-category="Shoes" aria-pressed="false">👟 Shoes</button>
+          <button class="filter-tag" data-category="Apparel" aria-pressed="false">👕 Apparel</button>
+          <button class="filter-tag" data-category="Accessories" aria-pressed="false">⌚ Accessories</button>
+        </div>
+
+        <div class="filters-bar__sort">
+          <label for="sort-select" class="form-label" style="white-space:nowrap;margin-bottom:0;">Sort:</label>
+          <select id="sort-select" class="form-select filters-bar__sort-select" aria-label="Sort products">
+            <option value="">Featured</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Results count -->
+      <p id="results-count" class="text-muted" style="margin-bottom:var(--space-md); font-size:var(--text-sm);"></p>
+
+      <!-- Product Grid -->
+      <section id="product-grid" class="product-grid" aria-label="Product listing" aria-live="polite">
+        <!-- Products rendered by products.js -->
+      </section>
+
+      <!-- Pagination -->
+      <nav id="pagination" class="pagination" aria-label="Pagination"></nav>
+
+    </div>
+  </main>
+
+  <!-- ─── FOOTER ─────────────────────────────────────── -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <h3>LUXE<span style="color:var(--color-accent)">.</span></h3>
+          <p>Curating the finest fashion and accessories for those who appreciate exceptional quality. Every product is chosen with care.</p>
+        </div>
+        <div class="footer__links">
+          <h3>Shop</h3>
+          <ul class="footer__menu" role="list">
+            <li class="footer__item"><a href="/index.html?category=Shoes" class="footer__link">Shoes</a></li>
+            <li class="footer__item"><a href="/index.html?category=Apparel" class="footer__link">Apparel</a></li>
+            <li class="footer__item"><a href="/index.html?category=Accessories" class="footer__link">Accessories</a></li>
+          </ul>
+        </div>
+        <div class="footer__links">
+          <h3>Account</h3>
+          <ul class="footer__menu" role="list">
+            <li class="footer__item"><a href="/login.html" class="footer__link">Login / Register</a></li>
+            <li class="footer__item"><a href="/orders.html" class="footer__link">Order History</a></li>
+            <li class="footer__item"><a href="/cart.html" class="footer__link">Cart</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 LUXE. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module">
+    import { clearAuth, isLoggedIn } from '/js/auth.js';
+    import { updateCartBadge } from '/js/cart.js';
+    const logoutBtn = document.getElementById('nav-logout-btn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        clearAuth();
+        window.location.reload();
+      });
+    }
+  </script>
+  <script type="module" src="/js/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="View and manage your shopping cart on LUXE." />
+  <title>Cart — LUXE</title>
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages/cart.css" />
+</head>
+<body>
+
+  <!-- ─── HEADER ─────────────────────────────────────── -->
+  <header class="header" role="banner">
+    <nav class="header__nav container" aria-label="Main navigation">
+      <a href="/index.html" class="logo" aria-label="LUXE Home">
+        LUXE<span class="logo__dot">.</span>
+      </a>
+      <ul class="nav__links" role="list">
+        <li><a href="/index.html" class="nav__link">Shop</a></li>
+        <li><a href="/orders.html" id="nav-orders-link" class="nav__link" style="display:none">My Orders</a></li>
+        <li><a href="/login.html" id="nav-login-link" class="nav__link">Login</a></li>
+        <li><span id="nav-user-greeting" style="display:none; font-size:var(--text-sm); font-weight:600; color:var(--color-primary);"></span></li>
+        <li><button id="nav-logout-btn" class="btn btn--outline btn--sm" style="display:none" aria-label="Logout">Logout</button></li>
+      </ul>
+      <div class="nav__actions">
+        <a href="/cart.html" class="cart-icon-wrapper" aria-label="Shopping cart">
+          🛒
+          <span class="cart-badge" aria-label="Cart item count" hidden>0</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ─── MAIN ───────────────────────────────────────── -->
+  <main class="main" id="main-content">
+    <div class="container">
+      <h1 style="font-size:var(--text-3xl); margin-bottom:var(--space-lg);">Shopping Cart</h1>
+
+      <!-- Error Banner -->
+      <div id="error-banner" class="alert-banner" role="alert" hidden></div>
+
+      <!-- Cart Layout: Items + Summary -->
+      <div class="cart-layout">
+        <!-- Cart Items -->
+        <section aria-label="Cart items">
+          <div class="cart-items-section__header">
+            <h2 class="cart-items-section__title" id="cart-items-title">Your Items</h2>
+            <button id="clear-cart-btn" class="btn btn--outline btn--sm" style="display:none" aria-label="Clear all cart items">
+              Clear All
+            </button>
+          </div>
+          <div id="cart-items-container" aria-live="polite" aria-label="Cart items list">
+            <!-- Rendered by cart-page.js -->
+          </div>
+        </section>
+
+        <!-- Order Summary (sticky) -->
+        <aside class="order-summary" aria-label="Order summary">
+          <h2 class="order-summary__title">Order Summary</h2>
+          <div class="order-summary__row">
+            <span class="order-summary__label">Subtotal</span>
+            <span id="cart-subtotal" class="order-summary__value">₹0.00</span>
+          </div>
+          <div class="order-summary__row">
+            <span class="order-summary__label">Shipping</span>
+            <span id="cart-shipping" class="order-summary__value">—</span>
+          </div>
+          <div class="order-summary__row order-summary__row--total">
+            <span>Total</span>
+            <span id="cart-total" class="order-summary__value">₹0.00</span>
+          </div>
+          <p class="shipping-note" id="shipping-note"></p>
+          <a href="/checkout.html" id="checkout-btn" class="btn btn--accent btn--lg order-summary__checkout-btn" aria-label="Proceed to checkout">
+            Proceed to Checkout →
+          </a>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ─── FOOTER ─────────────────────────────────────── -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <h3>LUXE<span style="color:var(--color-accent)">.</span></h3>
+          <p>Curating the finest fashion and accessories.</p>
+        </div>
+        <div class="footer__links">
+          <h3>Quick Links</h3>
+          <ul class="footer__menu" role="list">
+            <li class="footer__item"><a href="/index.html" class="footer__link">Shop</a></li>
+            <li class="footer__item"><a href="/checkout.html" class="footer__link">Checkout</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom"><p>&copy; 2026 LUXE. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module">
+    import { clearAuth } from '/js/auth.js';
+    const logoutBtn = document.getElementById('nav-logout-btn');
+    if (logoutBtn) logoutBtn.addEventListener('click', () => { clearAuth(); window.location.href = '/index.html'; });
+  </script>
+  <script type="module" src="/js/cart-page.js"></script>
+</body>
+</html>
